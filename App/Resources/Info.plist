@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>DiskScout</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>DiskScout</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>DiskScout reads file names and sizes in Desktop to show what is using space.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>DiskScout reads file names and sizes in Documents to show what is using space.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>DiskScout reads file names and sizes in Downloads to show what is using space.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 DiskScout contributors. MIT License.</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>DiskScout reads file names and sizes on network volumes to show what is using space.</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>DiskScout reads file names and sizes on removable drives to show what is using space.</string>
+</dict>
+</plist>

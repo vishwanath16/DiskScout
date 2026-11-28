@@ -1,0 +1,76 @@
+# XcodeGen spec. Run `xcodegen generate` (scripts/build.sh does it for you).
+# DiskScout.xcodeproj is generated and gitignored — edit this file instead.
+name: DiskScout
+
+options:
+  bundleIdPrefix: com.diskscout
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ARCHS: arm64
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+
+packages:
+  DiskScoutCore:
+    path: Packages/DiskScoutCore
+
+targets:
+  DiskScout:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+        excludes:
+          - "Resources/Info.plist"
+    dependencies:
+      - package: DiskScoutCore
+        product: DiskScoutCore
+    info:
+      path: App/Resources/Info.plist
+      properties:
+        CFBundleName: DiskScout
+        CFBundleDisplayName: DiskScout
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSMinimumSystemVersion: "14.0"
+        LSApplicationCategoryType: public.app-category.utilities
+        NSHumanReadableCopyright: "© 2026 DiskScout contributors. MIT License."
+        NSRemovableVolumesUsageDescription: "DiskScout reads file names and sizes on removable drives to show what is using space."
+        NSNetworkVolumesUsageDescription: "DiskScout reads file names and sizes on network volumes to show what is using space."
+        NSDesktopFolderUsageDescription: "DiskScout reads file names and sizes in Desktop to show what is using space."
+        NSDocumentsFolderUsageDescription: "DiskScout reads file names and sizes in Documents to show what is using space."
+        NSDownloadsFolderUsageDescription: "DiskScout reads file names and sizes in Downloads to show what is using space."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.diskscout.DiskScout
+        PRODUCT_NAME: DiskScout
+        # Bump these for each release (scripts/make-dmg.sh reads MARKETING_VERSION).
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        # Not sandboxed: DiskScout must scan the whole disk.
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        # Signing happens in scripts/build.sh with the local self-signed
+        # identity (see scripts/setup-signing.sh) so Full Disk Access survives rebuilds.
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGN_IDENTITY: ""
+        COMBINE_HIDPI_IMAGES: YES
+
+schemes:
+  DiskScout:
+    build:
+      targets:
+        DiskScout: all
+    run:
+      config: Debug
+    archive:
+      config: Release
