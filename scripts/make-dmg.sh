@@ -5,7 +5,7 @@
 #
 #   scripts/make-dmg.sh
 #
-# The app is signed with the local identity from scripts/setup-signing.sh when
+# The app (not the .dmg) is signed with the local identity from scripts/setup-signing.sh when
 # present (keep using the SAME identity for every release, so users' Full Disk
 # Access grant survives updates), otherwise ad-hoc. It is not notarized; the
 # README and the "READ ME FIRST" file in the image explain "Open Anyway".
@@ -52,9 +52,13 @@ info "Creating $DMG"
 hdiutil create -quiet -volname "DiskScout $VERSION" -srcfolder "$STAGE" \
   -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG"
 
-if [[ -f "$SIGN_KEYCHAIN" && -f "$SIGN_PASSWORD_FILE" ]]; then
-  security unlock-keychain -p "$(cat "$SIGN_PASSWORD_FILE")" "$SIGN_KEYCHAIN"
-  codesign --force --sign "$SIGN_IDENTITY" --keychain "$SIGN_KEYCHAIN" --timestamp=none "$DMG"
+# The disk image is deliberately NOT signed. Gatekeeper checks signed disk images
+# when they're opened, and blocks one that isn't notarized ("DiskScout.dmg" Not
+# Opened), so a signed image adds a second warning. An unsigned image opens
+# normally; Gatekeeper then checks only the app, once, at first launch. The app
+# inside is signed (scripts/build.sh), which is what Full Disk Access relies on.
+if codesign -dv "$DMG" >/dev/null 2>&1; then
+  die "$DMG has a code signature; release disk images must be unsigned."
 fi
 
 (cd dist && shasum -a 256 "$(basename "$DMG")" > "$(basename "$DMG").sha256")
