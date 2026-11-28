@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Optional "Buy me a coffee" button at the bottom of the sidebar, next to the appearance switcher. It opens buymeacoffee.com in your browser.
+
 ## 1.0.0
 
 First release.

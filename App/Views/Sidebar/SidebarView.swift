@@ -30,10 +30,33 @@ struct SidebarView: View {
         }
         .listStyle(.sidebar)
         .safeAreaInset(edge: .bottom) {
-            AppearanceSwitcher()
-                .padding(.horizontal, 12)
-                .padding(.bottom, 10)
+            HStack(spacing: 8) {
+                AppearanceSwitcher()
+                DonateButton()
+            }
+            .padding(.horizontal, 12)
+            .padding(.bottom, 10)
         }
+    }
+}
+
+/// Optional donation link next to the appearance switcher. It only opens the
+/// page in the default browser; the app itself still makes no network requests.
+private struct DonateButton: View {
+    static let url = URL(string: "https://buymeacoffee.com/vishwanath")!
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        Button {
+            openURL(Self.url)
+        } label: {
+            Image(systemName: "cup.and.saucer.fill")
+                .foregroundStyle(.brown)
+        }
+        .buttonStyle(.bordered)
+        .fixedSize()
+        .help("Buy me a coffee: support DiskScout (opens buymeacoffee.com in your browser)")
+        .accessibilityLabel("Buy me a coffee")
     }
 }
 
