@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DiskScout: a fast storage manager and cleaner for Mac</title>
+  <meta name="description" content="DiskScout is a free, open-source macOS app that shows what's using your disk, finds new, large and duplicate files, and cleans up safely by moving things to the Trash.">
+  <link rel="canonical" href="https://vishwanath16.github.io/DiskScout/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DiskScout: see what's filling your Mac">
+  <meta property="og:description" content="Free, open-source storage manager and cleaner for macOS. Fast scans, a storage map, duplicate finder and junk cleaner, and it only ever moves things to the Trash.">
+  <meta property="og:url" content="https://vishwanath16.github.io/DiskScout/">
+  <meta property="og:image" content="https://vishwanath16.github.io/DiskScout/assets/icon.png">
+  <meta name="theme-color" content="#1B2559">
+  <meta name="ds-download" content="https://github.com/vishwanath16/DiskScout/releases/latest/download/DiskScout.dmg">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="DiskScout home">
+        <img src="assets/icon.png" width="28" height="28" alt="">
+        <span>DiskScout</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul class="nav-links">
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#safety">Safety</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="icon-link" href="https://github.com/vishwanath16/DiskScout" aria-label="DiskScout on GitHub">
+          <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+        <a class="btn btn-small" href="https://github.com/vishwanath16/DiskScout/releases/latest/download/DiskScout.dmg" data-download>Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="burst" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <img class="hero-icon" src="assets/icon.png" width="112" height="112" alt="">
+        <h1>See what's filling your Mac.<br><span>Clean it up safely.</span></h1>
+        <p class="lead">DiskScout is a fast, native storage manager for macOS. It maps every file on every drive, finds new, large and duplicate files and app junk, and only ever moves things to the Trash.</p>
+        <div class="cta">
+          <a class="btn btn-large" href="https://github.com/vishwanath16/DiskScout/releases/latest/download/DiskScout.dmg" data-download>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+            Download for Mac
+          </a>
+          <a class="btn btn-ghost btn-large" href="https://github.com/vishwanath16/DiskScout">View source</a>
+        </div>
+        <p class="meta">Version {{VERSION}} · macOS 14 Sonoma or later · Apple Silicon · Free and open source (MIT)</p>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="screenshots" aria-labelledby="shots-title">
+      <div class="wrap">
+        <h2 id="shots-title" class="visually-hidden">Screenshots</h2>
+        <div class="gallery">
+          <div class="tabs" role="tablist" aria-label="Screenshots">
+            <button role="tab" id="tab-home" aria-controls="shot-home">Home</button>
+            <button role="tab" id="tab-analyzer" aria-controls="shot-analyzer">Analyzer</button>
+            <button role="tab" id="tab-map" aria-controls="shot-map">Storage Map</button>
+            <button role="tab" id="tab-new" aria-controls="shot-new">New Files</button>
+            <button role="tab" id="tab-dupes" aria-controls="shot-dupes">Duplicates</button>
+            <button role="tab" id="tab-junk" aria-controls="shot-junk">Junk Cleaner</button>
+          </div>
+
+          <figure class="shot" role="tabpanel" id="shot-home" aria-labelledby="tab-home">
+            <div class="frame"><img src="screenshots/home.png" width="1180" height="760" alt="DiskScout Home: a card for each drive with a usage ring, and category tiles"></div>
+            <figcaption>Every drive at a glance: used and free space, purgeable space, and one-click Eject for external drives.</figcaption>
+          </figure>
+          <figure class="shot" role="tabpanel" id="shot-analyzer" aria-labelledby="tab-analyzer">
+            <div class="frame"><img src="screenshots/analyzer.png" width="1180" height="760" alt="Storage Analyzer overview with a category donut chart" loading="lazy"></div>
+            <figcaption>The Storage Analyzer breaks a drive down by category, with an honest "System &amp; other" slice for space no app can see.</figcaption>
+          </figure>
+          <figure class="shot" role="tabpanel" id="shot-map" aria-labelledby="tab-map">
+            <div class="frame"><img src="screenshots/storage-map.png" width="1180" height="760" alt="Storage Map: an interactive sunburst chart of folders" loading="lazy"></div>
+            <figcaption>The Storage Map is a sunburst of every folder. Hover for sizes, click to zoom in, click the center to zoom out.</figcaption>
+          </figure>
+          <figure class="shot" role="tabpanel" id="shot-new" aria-labelledby="tab-new">
+            <div class="frame"><img src="screenshots/new-files.png" width="1180" height="760" alt="New Files feed grouped by time and source, with thumbnails" loading="lazy"></div>
+            <figcaption>New Files shows what arrived recently, grouped by time and source, like "7 images from Screenshots". It updates live.</figcaption>
+          </figure>
+          <figure class="shot" role="tabpanel" id="shot-dupes" aria-labelledby="tab-dupes">
+            <div class="frame"><img src="screenshots/duplicates.png" width="1180" height="760" alt="Duplicate Finder showing groups of identical files" loading="lazy"></div>
+            <figcaption>The Duplicate Finder reports only byte-for-byte identical files, and its "space freed" figure accounts for APFS clones.</figcaption>
+          </figure>
+          <figure class="shot" role="tabpanel" id="shot-junk" aria-labelledby="tab-junk">
+            <div class="frame"><img src="screenshots/junk.png" width="1180" height="760" alt="Junk and cache cleaner with Safe, Review and Advanced items" loading="lazy"></div>
+            <figcaption>Every junk item is labelled Safe, Review or Advanced, with an explanation. Nothing is selected for you.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <p class="eyebrow">Features</p>
+        <h2 id="features-title">Everything you need to free up space</h2>
+        <div class="features">
+          <article class="feature">
+            <div class="ficon" style="--c:#2F6FED"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M8 15h3"/></svg></div>
+            <h3>Home dashboard</h3>
+            <p>A card for every internal disk, external drive, USB stick and SD card. Drives appear the moment you plug them in, and external ones have an Eject button.</p>
+          </article>
+          <article class="feature">
+            <div class="ficon" style="--c:#FF9F0A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div>
+            <h3>Storage Analyzer</h3>
+            <p>Category breakdown, a drill-down list of every folder ranked by size, Large Files above a size you choose, and files created recently.</p>
+          </article>
+          <article class="feature">
+            <div class="ficon" style="--c:#5AC8FA"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 6a6 6 0 1 1-6 6M12 2a10 10 0 1 1-10 10"/></svg></div>
+            <h3>Storage Map</h3>
+            <p>An interactive sunburst of the whole drive. Spot the folders that matter in seconds and zoom straight into them.</p>
+          </article>
+          <article class="feature">
+            <div class="ficon" style="--c:#30D158"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>New Files</h3>
+            <p>A timeline of what's been added: downloads, screenshots, WhatsApp media. Thumbnails and Quick Look included, on external drives too.</p>
+          </article>
+          <article class="feature">
+            <div class="ficon" style="--c:#BF5AF2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></div>
+            <h3>Duplicate Finder</h3>
+            <p>Same size, then a sampled hash, then a full SHA-256. Auto-select keeps the newest, the oldest or the copy in a folder you pick, and always keeps one.</p>
+          </article>
+          <article class="feature">
+            <div class="ficon" style="--c:#FF375F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></div>
+            <h3>Junk &amp; Cache Cleaner</h3>
+            <p>App caches, logs, Xcode DerivedData and simulators, old installers and leftovers of apps you've removed. It also shows and empties each drive's Trash.</p>
+          </article>
+        </div>
+        <ul class="extras">
+          <li>Sort and filter every list by size, type, date and name</li>
+          <li>Multi-select with a live total</li>
+          <li>Quick Look with Space</li>
+          <li>Light, Dark and System appearance</li>
+          <li>Keyboard shortcuts throughout</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section stats-section" aria-label="Performance and privacy">
+      <div class="wrap stats">
+        <div><strong>~15 s</strong><span>to scan a million files on an Apple Silicon SSD</span></div>
+        <div><strong>0</strong><span>lines of network code: nothing leaves your Mac</span></div>
+        <div><strong>0</strong><span>third-party dependencies, all native Swift and SwiftUI</span></div>
+        <div><strong>2 MB</strong><span>download</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="safety" aria-labelledby="safety-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Safety</p>
+          <h2 id="safety-title">Built to make it hard to lose data</h2>
+          <p class="sub">Cleaning tools can be scary. DiskScout is designed so that every mistake can be undone.</p>
+        </div>
+        <ul class="checks">
+          <li><strong>It only moves things to the Trash.</strong> Nothing is deleted directly, so you can put things back. The only permanent actions, emptying the Trash and removing unusable Xcode simulators, always ask first.</li>
+          <li><strong>Everything asks first.</strong> Every removal shows how many items and how much space, with warnings for iCloud files and photo libraries.</li>
+          <li><strong>Protected locations are locked.</strong> System files, your home folders, Photos and Music libraries, Mail, Messages and keychains can't be removed. They show a 🔒.</li>
+          <li><strong>Careful scans.</strong> Symlinks are never followed and other drives are never entered. Hard links and APFS clones are counted once. iCloud files are never downloaded.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <p class="eyebrow">Install</p>
+        <h2 id="install-title">Up and running in a minute</h2>
+        <ol class="steps">
+          <li>
+            <h3>Download and drag to Applications</h3>
+            <p>Open <code>DiskScout.dmg</code> and drag DiskScout onto the Applications folder.</p>
+          </li>
+          <li>
+            <h3>Allow it to open</h3>
+            <p>DiskScout is free and isn't notarized by Apple, so macOS says it can't verify it the first time. Click <b>Done</b> (not Move to Trash), open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</p>
+            <p class="alt">Or in Terminal: <code>xattr -dr com.apple.quarantine /Applications/DiskScout.app</code></p>
+          </li>
+          <li>
+            <h3>Grant Full Disk Access</h3>
+            <p>Without it, macOS hides folders like Mail and app containers and sizes come out incomplete. DiskScout opens the right settings page and notices as soon as access is granted.</p>
+          </li>
+        </ol>
+        <p class="note">You can check the download against the <code>.sha256</code> file on the <a href="https://github.com/vishwanath16/DiskScout/releases/latest">release page</a>: <code>shasum -a 256 DiskScout.dmg</code></p>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap narrow">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions</h2>
+        <details>
+          <summary>Is it really free?</summary>
+          <p>Yes. DiskScout is open source under the MIT license, with no ads, subscriptions or upsells. If it's useful to you, you can <a href="https://buymeacoffee.com/vishwanath" target="_blank" rel="noopener">buy me a coffee</a>, but that's entirely optional.</p>
+        </details>
+        <details>
+          <summary>Does it work on Intel Macs?</summary>
+          <p>DiskScout is built and tested for Apple Silicon Macs running macOS 14 Sonoma or later.</p>
+        </details>
+        <details>
+          <summary>Why doesn't the total match Finder's "used" space?</summary>
+          <p>macOS itself (the sealed system volume, VM and preboot volumes), local Time Machine snapshots and folders only the system can read use space that no app can scan. DiskScout shows that remainder as "System &amp; other" instead of hiding it.</p>
+        </details>
+        <details>
+          <summary>I removed something but free space didn't go up.</summary>
+          <p>It's in the Trash. On external drives, it's in that drive's own Trash. Empty it from the result sheet or from Junk → Trash. Local Time Machine snapshots can also hold on to space for a while; macOS releases it automatically.</p>
+        </details>
+        <details>
+          <summary>Why does it need Full Disk Access?</summary>
+          <p>To see every folder and give accurate sizes. DiskScout reads file names, sizes and dates. It reads file contents only to compare possible duplicates and to show Quick Look previews. It has no network code, so nothing is uploaded.</p>
+        </details>
+        <details>
+          <summary>Is cleaning "Leftovers of removed apps" safe?</summary>
+          <p>These are educated guesses, so they're labelled Advanced and every item explains why it's listed. If an app lives somewhere unusual or on a drive that isn't connected, its data can show up there. Check before cleaning, and remember everything goes to the Trash first.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section final" aria-labelledby="final-title">
+      <div class="wrap final-inner">
+        <h2 id="final-title">Find out where your space went.</h2>
+        <div class="cta">
+          <a class="btn btn-large" href="https://github.com/vishwanath16/DiskScout/releases/latest/download/DiskScout.dmg" data-download>Download DiskScout {{VERSION}}</a>
+          <a class="btn btn-coffee btn-large" href="https://buymeacoffee.com/vishwanath" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+        </div>
+        <p class="meta">macOS 14 or later · Apple Silicon · <a href="https://github.com/vishwanath16/DiskScout/releases">All releases</a> · <a href="https://github.com/vishwanath16/DiskScout/blob/main/CHANGELOG.md">Changelog</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>DiskScout is open source under the <a href="https://github.com/vishwanath16/DiskScout/blob/main/LICENSE">MIT License</a>. Not affiliated with Apple.</p>
+      <p>This site uses no cookies, analytics or trackers.</p>
+    </div>
+  </footer>
+
+  <dialog id="download-dialog" aria-labelledby="dl-title" data-state="choose">
+    <form method="dialog" class="dl-close-form"><button class="dl-close" aria-label="Close">×</button></form>
+
+    <div class="dl-choose">
+      <div class="dl-cup" aria-hidden="true">☕</div>
+      <h2 id="dl-title">DiskScout is free</h2>
+      <p>If it helps you reclaim some space, you can buy me a coffee. It's completely optional, and the download is the same either way.</p>
+      <div class="dl-actions">
+        <a class="btn btn-coffee" href="https://buymeacoffee.com/vishwanath" target="_blank" rel="noopener" data-coffee>☕ Buy me a coffee &amp; download</a>
+        <a class="btn btn-ghost-dark" href="https://github.com/vishwanath16/DiskScout/releases/latest/download/DiskScout.dmg" data-plain-download>Just download</a>
+      </div>
+    </div>
+
+    <div class="dl-started">
+      <h2><span class="dl-thanks">Thank you! </span>Your download is starting</h2>
+      <ol>
+        <li>Open <b>DiskScout.dmg</b> and drag DiskScout to <b>Applications</b>.</li>
+        <li>On first launch, click <b>Done</b>, then <b>Open Anyway</b> in System Settings → Privacy &amp; Security.</li>
+        <li>Grant <b>Full Disk Access</b> when DiskScout asks.</li>
+      </ol>
+      <p class="dl-small">Didn't start? <a href="https://github.com/vishwanath16/DiskScout/releases/latest/download/DiskScout.dmg">Download directly</a> · <a href="#install" data-close>Full install guide</a></p>
+    </div>
+  </dialog>
+</body>
+</html>

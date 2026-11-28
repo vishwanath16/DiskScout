@@ -13,6 +13,10 @@
   macOS 14+ · Apple Silicon · Swift & SwiftUI · No dependencies · MIT licensed
 </p>
 
+<p align="center">
+  <a href="https://github.com/vishwanath16/DiskScout/releases/latest/download/DiskScout.dmg"><b>Download DiskScout.dmg</b></a> · <a href="https://vishwanath16.github.io/DiskScout/">Website</a>
+</p>
+
 ---
 
 <!-- Screenshots: add images to docs/screenshots/ (see docs/screenshots/README.md) -->
@@ -74,7 +78,7 @@ DiskScout has no network code. It reads file names, sizes and dates; file conten
 
 ## Install
 
-1. Download `DiskScout-x.y.z.dmg` from the Releases page and open it.
+1. Download [`DiskScout.dmg`](https://github.com/vishwanath16/DiskScout/releases/latest/download/DiskScout.dmg) from the [latest release](https://github.com/vishwanath16/DiskScout/releases/latest) and open it.
 2. Drag **DiskScout** to **Applications**.
 3. Open DiskScout. Because it's free and **not notarized by Apple**, macOS says it can't verify the app:
    1. Click **Done** (not *Move to Trash*).
@@ -83,7 +87,7 @@ DiskScout has no network code. It reads file names, sizes and dates; file conten
    Right-click → Open no longer bypasses this on recent macOS versions.
 4. **Grant Full Disk Access** when asked. Without it, macOS hides folders like Mail, Messages and app containers, and sizes are incomplete. The onboarding screen opens the right settings page and detects when access is granted.
 
-You can check the download against the `.sha256` file published with it: `shasum -a 256 DiskScout-x.y.z.dmg`.
+You can check the download against the `.sha256` file published with it: `shasum -a 256 DiskScout.dmg`.
 
 ## Build from source
 
@@ -127,7 +131,8 @@ scripts/cli.sh junk               # junk & cache report
 Packages/DiskScoutCore/   the engine: scanning, queries, duplicates, junk, trash, safety rules
                           (Foundation + system frameworks only; ~100 tests, plus diskscout-cli)
 App/                      the SwiftUI app: ViewModels/ and Views/
-scripts/                  build, run, test, release, signing, icon, test-volume helpers
+scripts/                  build, run, test, release, signing, icon, test-volume, website helpers
+website/                  the project website (static; published to GitHub Pages)
 project.yml               XcodeGen spec (the .xcodeproj is generated, not committed)
 ```
 

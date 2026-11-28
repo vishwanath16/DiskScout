@@ -56,8 +56,14 @@ open --env DISKSCOUT_OPEN=junk --env DISKSCOUT_JUNK_SCAN=1 build/DiskScout.app
 ## Releasing
 
 1. Bump `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` in `project.yml` and add a `CHANGELOG.md` entry.
-2. `scripts/make-dmg.sh` builds Release, checks that Debug hooks are absent, and writes `dist/DiskScout-<version>.dmg` plus a `.sha256`.
+2. Run `scripts/make-dmg.sh`. It builds Release, checks that the Debug hooks are absent, and writes `dist/DiskScout-<version>.dmg` with its `.sha256`. It also writes a fixed-name copy, `dist/DiskScout.dmg`, with its own `.sha256`.
 3. Sign every release with the **same** identity (`scripts/setup-signing.sh`, backed up). Otherwise users' Full Disk Access permission resets on update.
+4. Create a GitHub release with the tag `v<version>`, the changelog entry as its notes, and **`DiskScout.dmg` + `DiskScout.dmg.sha256`** as assets. Publish it as a normal release, not a draft or prerelease. The website's and README's download links point to `releases/latest/download/DiskScout.dmg`.
+5. Push the version bump. The website workflow republishes the site with the new version number.
+
+## Website
+
+`website/` is a static page that is published to GitHub Pages by `.github/workflows/pages.yml`. To preview it, run `scripts/build-website.sh --serve`. See [website/README.md](website/README.md) for screenshots, Pages setup and the diskscout.duckdns.org redirect.
 
 ## App icon
 

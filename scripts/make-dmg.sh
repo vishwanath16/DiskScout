@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Builds a Release DiskScout.app and packages it as dist/DiskScout-<version>.dmg
-# (plus a .sha256 checksum) for distribution outside the App Store.
+# (plus a .sha256 checksum) for distribution outside the App Store, and a
+# fixed-name copy, dist/DiskScout.dmg, to upload to GitHub Releases.
 #
 #   scripts/make-dmg.sh
 #
@@ -57,5 +58,12 @@ if [[ -f "$SIGN_KEYCHAIN" && -f "$SIGN_PASSWORD_FILE" ]]; then
 fi
 
 (cd dist && shasum -a 256 "$(basename "$DMG")" > "$(basename "$DMG").sha256")
+
+# Fixed-name copy for GitHub Releases: the website's Download button links to
+# releases/latest/download/DiskScout.dmg, which only works if the name never changes.
+cp "$DMG" dist/DiskScout.dmg
+(cd dist && shasum -a 256 DiskScout.dmg > DiskScout.dmg.sha256)
+
 info "Done: $ROOT/$DMG ($(du -h "$DMG" | cut -f1 | tr -d ' '), version $VERSION build $BUILD)"
 cat "$DMG.sha256"
+info "Upload to the GitHub release: dist/DiskScout.dmg and dist/DiskScout.dmg.sha256"

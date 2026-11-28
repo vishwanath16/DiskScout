@@ -1,10 +1,19 @@
 # Screenshots
 
-Add PNG screenshots here; the main README references:
+PNG screenshots go here. The main README and the website (`website/`) both use them:
 
-- `home.png` — Home dashboard
-- `storage-map.png` — Analyzer → Map
-- `new-files.png` — New Files feed
+- `home.png`: Home dashboard (README and website)
+- `storage-map.png`: Analyzer → Map (README and website)
+- `new-files.png`: New Files feed (README and website)
+- `analyzer.png`: Analyzer → Overview (website)
+- `duplicates.png`: Duplicates (website)
+- `junk.png`: Junk (website)
 
-Tip: take them on a test account or the `scripts/make-test-volume.sh` disk image so they don't show personal file names.
-Capture one window with ⇧⌘4, then Space, then click the window.
+**Size:** use an aspect ratio of about 1180 × 760. A Retina capture at 2360 × 1520 looks sharpest.
+
+**Privacy:** these images are public. Take them on a test account or the `scripts/make-test-volume.sh` disk image, so they don't show personal file names.
+
+**How to capture one window:**
+
+1. Press ⇧⌘4, then Space.
+2. Hold ⌥ while you click the window. Holding ⌥ leaves out the window's shadow.
