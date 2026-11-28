@@ -75,7 +75,15 @@ final class JunkModel {
         Task { [weak self] in
             let apps = await Task.detached { InstalledApps.discover(remembered: remembered) }.value
             Self.saveRememberedApps(apps.externalApps, merging: remembered)
-            let found = await JunkScanner(apps: apps).scan(progress: progress)
+            var scanner = JunkScanner(apps: apps)
+            #if DEBUG
+            // Screenshot aid (Debug builds only): scan a demo home folder instead of the real one.
+            if let home = NewFilesViewModel.demoHome {
+                scanner = JunkScanner(home: home, apps: apps)
+                scanner.simulatorProvider = { [] }
+            }
+            #endif
+            let found = await scanner.scan(progress: progress)
             guard let self else { return }
             categories = found
             selection.formIntersection(Set(found.flatMap(\.items).map(\.id)))

@@ -51,7 +51,9 @@ open --env DISKSCOUT_OPEN=newFiles build/DiskScout.app
 open --env DISKSCOUT_OPEN=junk --env DISKSCOUT_JUNK_SCAN=1 build/DiskScout.app
 ```
 
-`DISKSCOUT_OPEN`: `boot`, a volume name, `newFiles`, `duplicates` or `junk`. `DISKSCOUT_TAB`: `overview`, `allFiles`, `largeFiles`, `recent` or `map`. These hooks never open a removal confirmation. Keep it that way: a dialog that pops up in front of someone gets clicked.
+`DISKSCOUT_OPEN`: `boot`, a volume name, `newFiles`, `duplicates` or `junk`. `DISKSCOUT_TAB`: `overview`, `allFiles`, `largeFiles`, `recent` or `map`. `DISKSCOUT_DEMO_HOME`: a folder that New Files and Junk treat as the home folder instead of the real one. It's used with `scripts/make-demo-volume.sh` for the public screenshots; see [docs/screenshots/README.md](docs/screenshots/README.md).
+
+These hooks never open a removal confirmation. Keep it that way: a dialog that pops up in front of someone gets clicked.
 
 ## Releasing
 

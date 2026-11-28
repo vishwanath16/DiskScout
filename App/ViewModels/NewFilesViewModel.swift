@@ -101,6 +101,12 @@ final class NewFilesViewModel {
 
         loadTask = Task { [weak self] in
             guard let self else { return }
+            #if DEBUG
+            if let home = Self.demoHome {
+                await loadDemoFeed(home: home, since: since, hidesDeveloperFolders: hides)
+                return
+            }
+            #endif
             // Which volumes does Spotlight index? (Asked once per volume.)
             for volume in volumes where spotlightIndexed[volume.id] == nil {
                 let root = volume.isRoot ? "/" : volume.url.path
@@ -160,6 +166,32 @@ final class NewFilesViewModel {
             startWatchers(live: live, replays: replays)
         }
     }
+
+    #if DEBUG
+    /// Screenshot aid (Debug builds only): DISKSCOUT_DEMO_HOME=<folder> builds the feed
+    /// from that folder alone, as if it were the home folder, without Spotlight or live
+    /// updates, so screenshots don't show the real home folder.
+    static var demoHome: String? {
+        ProcessInfo.processInfo.environment["DISKSCOUT_DEMO_HOME"].map(PathGuard.canonical)
+    }
+
+    private func loadDemoFeed(home: String, since: Date, hidesDeveloperFolders: Bool) async {
+        let whatsApp = home + "/Library/Group Containers/group.net.whatsapp.WhatsApp.shared/Message/Media"
+        let rules = FeedRules(homeDirectory: home,
+                              knownFolders: [.init(path: whatsApp, source: FeedSource(id: "app:whatsapp", title: "WhatsApp", symbol: "message.fill"))],
+                              hidesDeveloperFolders: hidesDeveloperFolders)
+        var collected = await FeedSources.scanFolder(home, since: since, rules: rules)
+        collected += await FeedSources.scanFolder(whatsApp, since: since, rules: rules)
+        guard !Task.isCancelled else { return }
+        self.rules = rules
+        items = Dictionary(collected.map { ($0.path, $0) }, uniquingKeysWith: { first, _ in first })
+        volumesNeedingScan = []
+        recompute()
+        isLoading = false
+        hasLoaded = true
+        startWatchers(live: [home], replays: [])
+    }
+    #endif
 
     func scan(_ volume: VolumeInfo) {
         guard let session = analysis?.sessions[volume.id] else { return }

@@ -34,7 +34,7 @@ Notes:
 
 - The frame is 1180 × 760. Larger window screenshots at that aspect ratio look sharpest, for example a 2360 × 1520 Retina capture.
 - Until a file exists, the page shows a "coming soon" placeholder in its place.
-- The screenshots are public, so take them on the `scripts/make-test-volume.sh` disk image or a test account. Real file and folder names would be visible otherwise.
+- The screenshots are public, so they're taken on a demo drive of fake files (`scripts/make-demo-volume.sh`). [docs/screenshots/README.md](../docs/screenshots/README.md) has the step-by-step instructions.
 
 ## Download button
 
