@@ -116,6 +116,31 @@ h3 { font-size: 19px; letter-spacing: -0.01em; }
 .hero h1 span { color: #a6e1fd; }
 .lead { max-width: 680px; margin: 22px auto 0; font-size: clamp(17px, 2vw, 20px); color: rgb(255 255 255 / 82%); }
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+/* Homebrew command */
+.brew {
+  display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin-top: 22px;
+  padding: 6px 6px 6px 14px; border-radius: 12px;
+  background: rgb(255 255 255 / 8%); border: 1px solid rgb(255 255 255 / 16%);
+}
+.brew-label { font-size: 13px; color: rgb(255 255 255 / 60%); white-space: nowrap; }
+.brew code { background: none; border: 0; padding: 0; color: #fff; font-size: 14px; overflow-wrap: anywhere; text-align: left; }
+.copy {
+  font: 600 13px/1 var(--font); padding: 7px 11px; border-radius: 8px; cursor: pointer; border: 0;
+  background: rgb(255 255 255 / 14%); color: #fff;
+}
+.copy:hover { background: rgb(255 255 255 / 24%); }
+.hero .brew + .meta { margin-top: 14px; }
+@media (max-width: 600px) { .brew-label { display: none; } }
+.brew-card {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px;
+  margin: 40px 0 0; padding: 26px; border-radius: var(--radius);
+  background: radial-gradient(600px 200px at 0% 0%, #2f6fed 0%, var(--navy) 60%, var(--navy-deep) 100%); color: #fff;
+}
+.brew-card > div:first-child { flex: 1 1 320px; }
+.brew-card p { margin: 8px 0 0; color: rgb(255 255 255 / 75%); font-size: 16px; }
+.brew-card .brew { margin-top: 0; }
+.or { color: var(--muted); margin: 32px 0 0; font-size: 15px; }
+.or + .steps { margin-top: 14px; }
 .meta { margin: 18px 0 0; font-size: 14px; color: rgb(255 255 255 / 62%); }
 
 /* Screenshot gallery */

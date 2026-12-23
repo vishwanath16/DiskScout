@@ -60,6 +60,11 @@
           </a>
           <a class="btn btn-ghost btn-large" href="https://github.com/vishwanath16/DiskScout">View source</a>
         </div>
+        <div class="brew">
+          <span class="brew-label">or with Homebrew</span>
+          <code>brew install --cask vishwanath16/tap/diskscout</code>
+          <button class="copy" type="button" data-copy="brew install --cask vishwanath16/tap/diskscout" aria-label="Copy Homebrew command">Copy</button>
+        </div>
         <p class="meta">Version {{VERSION}} · macOS 14 Sonoma or later · Apple Silicon · Free and open source (MIT)</p>
       </div>
     </section>
@@ -180,6 +185,17 @@
       <div class="wrap">
         <p class="eyebrow">Install</p>
         <h2 id="install-title">Up and running in a minute</h2>
+        <div class="brew-card">
+          <div>
+            <h3>Using Homebrew?</h3>
+            <p>One command installs DiskScout and skips the "Apple could not verify" warning. Then just grant Full Disk Access (step 3).</p>
+          </div>
+          <div class="brew">
+            <code>brew install --cask vishwanath16/tap/diskscout</code>
+            <button class="copy" type="button" data-copy="brew install --cask vishwanath16/tap/diskscout" aria-label="Copy Homebrew command">Copy</button>
+          </div>
+        </div>
+        <p class="or">Or install it by hand:</p>
         <ol class="steps">
           <li>
             <h3>Download and drag to Applications</h3>
@@ -206,6 +222,10 @@
         <details>
           <summary>Is it really free?</summary>
           <p>Yes. DiskScout is open source under the MIT license, with no ads, subscriptions or upsells. If it's useful to you, you can <a href="https://buymeacoffee.com/vishwanath" target="_blank" rel="noopener">buy me a coffee</a>, but that's entirely optional.</p>
+        </details>
+        <details>
+          <summary>Can I install it with Homebrew?</summary>
+          <p>Yes: <code>brew install --cask vishwanath16/tap/diskscout</code>. Update it with <code>brew upgrade --cask</code>. DiskScout isn't notarized by Apple, so the Homebrew install removes the macOS quarantine flag for you, which is the same thing the Terminal command in step 2 does.</p>
         </details>
         <details>
           <summary>Does it work on Intel Macs?</summary>

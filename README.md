@@ -14,7 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/vishwanath16/DiskScout/releases/latest/download/DiskScout.dmg"><b>Download DiskScout.dmg</b></a> · <a href="https://vishwanath16.github.io/DiskScout/">Website</a>
+  <a href="https://github.com/vishwanath16/DiskScout/releases/latest/download/DiskScout.dmg"><b>Download DiskScout.dmg</b></a> · <a href="https://vishwanath16.github.io/DiskScout/">Website</a><br>
+  or <code>brew install --cask vishwanath16/tap/diskscout</code>
 </p>
 
 ---
@@ -77,6 +78,16 @@ DiskScout is built to make it hard to lose data:
 DiskScout has no network code. It reads file names, sizes and dates; file contents are read only by the duplicate finder (to compare them) and by Quick Look previews. Scan results are cached locally in `~/Library/Application Support/DiskScout/`.
 
 ## Install
+
+**With Homebrew:**
+
+```bash
+brew install --cask vishwanath16/tap/diskscout
+```
+
+Homebrew also removes the macOS quarantine flag, so you can skip step 3 below. Then grant Full Disk Access (step 4).
+
+**By hand:**
 
 1. Download [`DiskScout.dmg`](https://github.com/vishwanath16/DiskScout/releases/latest/download/DiskScout.dmg) from the [latest release](https://github.com/vishwanath16/DiskScout/releases/latest) and open it.
 2. Drag **DiskScout** to **Applications**.

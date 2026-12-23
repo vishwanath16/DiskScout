@@ -39,6 +39,23 @@
   });
   if (tabs.length) select(0);
 
+  // Copy buttons for the Homebrew command.
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Press ⌘C';
+        const range = document.createRange();
+        range.selectNodeContents(button.previousElementSibling);
+        getSelection().removeAllRanges();
+        getSelection().addRange(range);
+      }
+      setTimeout(() => { button.textContent = 'Copy'; }, 1600);
+    });
+  });
+
   // Download: offer an optional coffee first. Both choices download the same file.
   const dialog = document.getElementById('download-dialog');
   if (!dialog || typeof dialog.showModal !== 'function') return;
